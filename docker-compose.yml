@@ -1,0 +1,27 @@
+services:
+  market-service:
+    build:
+      context: .
+      dockerfile: market-service/Dockerfile
+    ports:
+      - "3001:3001"
+
+  audit-service:
+    build:
+      context: .
+      dockerfile: audit-service/Dockerfile
+    ports:
+      - "3003:3003"
+
+  portfolio-service:
+    build:
+      context: .
+      dockerfile: portfolio-service/Dockerfile
+    environment:
+      MARKET_SERVICE_URL: http://market-service:3001
+      AUDIT_SERVICE_URL: http://audit-service:3003
+    ports:
+      - "3002:3002"
+    depends_on:
+      - market-service
+      - audit-service
